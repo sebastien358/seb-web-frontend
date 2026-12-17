@@ -1,0 +1,457 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap');
+
+$bg: #0d0f1f;
+$surface: #12162b;
+$cyan: #00d1ff;
+$blue: #2b59ff;
+$white: #fff;
+$muted: #8b90a8;
+$font: 'Space Grotesk', system-ui, sans-serif;
+$max: 1100px;
+
+@mixin container {
+  max-width: $max;
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@mixin glow($color, $size, $opacity) {
+  content: '';
+  position: absolute;
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba($color, $opacity) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.home {
+  font-family: $font;
+  background: $bg;
+  color: $white;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.header {
+  @include container;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+
+  &__logo {
+    background: $cyan;
+    color: $bg;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.2rem 0.9rem;
+    border-radius: 4px 16px 4px 16px;
+    text-decoration: none;
+    transform: skewX(-8deg);
+  }
+  &__nav { display: flex; align-items: center; gap: 2.5rem; }
+  &__link { color: $white; text-decoration: none; font-size: 0.95rem; }
+  &__cta {
+    background: $cyan;
+    color: $bg;
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+}
+
+.hero {
+  @include container;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding-top: 3rem;
+  padding-bottom: 6rem;
+
+  &::before {
+    @include glow($blue, 700px, 0.35);
+    left: -250px;
+    top: -150px;
+  }
+
+  @media (max-width: 900px) { grid-template-columns: 1fr; }
+
+  &__content, &__media { position: relative; z-index: 1; }
+
+  &__title {
+    font-size: clamp(3rem, 6.5vw, 4.5rem);
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  &__line { display: block; }
+  &__amp { color: $cyan; font-weight: 300; margin-right: 0.05em; }
+  &__actions { display: flex; align-items: center; gap: 2rem; margin-top: 2.5rem; }
+  &__btn {
+    background: $blue;
+    color: $white;
+    padding: 0.8rem 1.4rem;
+    border-radius: 10px;
+    border: 1px solid rgba($white, 0.35);
+    text-decoration: none;
+    font-size: 1.05rem;
+    transition: background 0.2s;
+
+    &:hover, &:focus-visible { background: lighten($blue, 8%); }
+  }
+  &__status { display: flex; align-items: center; gap: 1rem; font-size: 1.05rem; }
+  &__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: $blue;
+    box-shadow: 0 0 0 5px rgba($blue, 0.25);
+  }
+  &__img { display: block; width: 100%; height: auto; }
+}
+
+.intro {
+  @include container;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  padding-top: 5rem;
+  padding-bottom: 6rem;
+
+  &::before {
+    @include glow($blue, 600px, 0.22);
+    right: -150px;
+    top: -50px;
+  }
+
+  @media (max-width: 900px) { grid-template-columns: 1fr; }
+
+  &__content { position: relative; z-index: 1; }
+  &__label { font-size: 0.75rem; color: $muted; margin-bottom: 0.5rem; }
+  &__title { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.3; font-weight: 400; strong { font-weight: 700; } }
+  &__role { display: block; text-decoration: underline; text-underline-offset: 5px; }
+  &__text { color: $muted; font-size: 1.15rem; line-height: 1.45; margin-top: 1.5rem; max-width: 30em; }
+
+  &__visual { position: relative; z-index: 1; min-height: 280px; }
+}
+
+.screen {
+  position: absolute;
+  right: -3rem;
+  top: 0;
+  width: 360px;
+  height: 160px;
+  background: $surface;
+  border: 1px solid rgba($white, 0.12);
+  border-radius: 12px 0 0 12px;
+  padding: 0.8rem 1rem;
+
+  &__path { font-size: 0.75rem; color: #6d8dff; }
+  &__sub { font-size: 0.6rem; color: $muted; margin-top: 0.2rem; }
+  &__bars {
+    position: absolute;
+    right: 0;
+    bottom: 1rem;
+    display: flex;
+    gap: 0.4rem;
+
+    span { width: 40px; height: 8px; border-radius: 2px; background: rgba($white, 0.15); }
+  }
+  &__bar--active { background: $blue !important; }
+}
+
+.cursor { position: absolute; left: 0; top: 20px; z-index: 3; }
+
+.stack {
+  position: absolute;
+  left: 2rem;
+  top: 60px;
+  z-index: 2;
+  background: #0f1630;
+  border: 1px solid rgba($blue, 0.45);
+  border-radius: 18px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 0 40px rgba($blue, 0.2);
+
+  &__title { color: $muted; font-size: 1.15rem; margin-bottom: 1rem; }
+  &__list { display: flex; gap: 1rem; list-style: none; padding: 0; margin: 0; }
+  &__item { display: grid; place-items: center; }
+}
+
+.connector {
+  position: absolute;
+  left: 50%;
+  top: 200px;
+  width: 140px;
+  height: 100px;
+  transform: translateX(10%);
+  z-index: 1;
+
+  &__stem {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 2px;
+    height: 80px;
+    background: $blue;
+  }
+  &__node {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 2px solid $blue;
+    border-radius: 50%;
+    background: $bg;
+    left: calc(50% - 6px);
+    top: 80px;
+
+    &:nth-child(1) { left: 0; top: 60px; }
+    &--right { left: auto; right: 0; top: 60px !important; }
+  }
+}
+
+.portfolio {
+  @include container;
+  position: relative;
+  padding-bottom: 6rem;
+
+  &::before {
+    @include glow($blue, 600px, 0.28);
+    left: -300px;
+    top: 150px;
+  }
+
+  &__title { position: relative; z-index: 1; text-align: center; font-size: 2rem; font-weight: 400; }
+  &__select {
+    position: relative;
+    display: inline-block;
+    padding: 0 0.25rem;
+    border: 1px solid $blue;
+    margin-right: 1px;
+
+    &::before, &::after {
+      content: '';
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: $white;
+      border: 1px solid $blue;
+    }
+    &::before { top: -4px; left: -4px; }
+    &::after { bottom: -4px; right: -4px; }
+  }
+  &__all {
+    position: relative;
+    z-index: 1;
+    display: block;
+    text-align: right;
+    color: $white;
+    text-decoration: none;
+    margin: 2rem 0 1.25rem;
+    font-size: 0.95rem;
+  }
+  &__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+
+    @media (max-width: 900px) { grid-template-columns: 1fr; }
+  }
+}
+
+.card {
+  position: relative;
+  min-height: 380px;
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  background: $surface;
+
+  &--brand-logo { background: linear-gradient(180deg, #0f8f7f 30%, #e08a0b 30%); }
+  &--charity-website { background: #134e43; }
+  &--finance-app { background: #0b6b5e; }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 35%, rgba(#000, 0.85) 100%);
+    z-index: 1;
+  }
+
+  &__img { object-fit: cover; }
+  &__body { position: relative; z-index: 2; padding: 1.25rem; padding-right: 4.5rem; }
+  &__badge {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: $white;
+    color: #f24e1e;
+    margin-bottom: 0.6rem;
+  }
+  &__title { font-size: 1.6rem; font-weight: 500; margin-bottom: 0.5rem; }
+  &__text { color: #c2c6d6; font-size: 0.95rem; line-height: 1.35; }
+  &__arrow {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    border: 1px solid $white;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: $white;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+
+    &:hover, &:focus-visible { background: $cyan; border-color: $cyan; color: $bg; }
+  }
+}
+
+.clients {
+  @include container;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 1.5rem 3rem;
+  padding-bottom: 6rem;
+
+  @media (max-width: 900px) { grid-template-columns: 1fr; }
+
+  &__title { font-size: 2.25rem; line-height: 1.05; font-weight: 500; max-width: 7em; }
+  &__text { color: $muted; font-size: 1.15rem; line-height: 1.45; }
+  &__list {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    list-style: none;
+    padding: 0;
+    margin-top: 1.5rem;
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: $muted;
+
+  &--toko { color: #3bb54a; text-transform: lowercase; }
+  &--ms { color: $muted; }
+  &--google { font-weight: 500; letter-spacing: -0.02em; gap: 0; }
+  &--next { color: $white; font-size: 1.4rem; }
+
+  &__ms {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    width: 24px;
+    height: 24px;
+
+    i:nth-child(1) { background: #f25022; }
+    i:nth-child(2) { background: #7fba00; }
+    i:nth-child(3) { background: #00a4ef; }
+    i:nth-child(4) { background: #ffb900; }
+  }
+}
+
+.quote {
+  position: relative;
+  margin: 0 0 6rem;
+  padding: 3.5rem 0;
+
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 40%;
+    height: 3px;
+    background: linear-gradient(90deg, $cyan, transparent);
+    box-shadow: 0 0 24px rgba($cyan, 0.6);
+    opacity: 0.8;
+  }
+  &::before { top: 0; }
+  &::after { bottom: 0; }
+
+  &__mark, &__text, &__author { @include container; display: block; }
+  &__mark { font-size: 2rem; font-style: italic; color: $muted; line-height: 1; }
+  &__text {
+    font-size: clamp(1.75rem, 4.5vw, 3rem);
+    font-style: italic;
+    font-weight: 300;
+    color: #b5b9cc;
+    margin: 0;
+  }
+  &__author {
+    margin-top: 1rem;
+    font-style: normal;
+    color: $muted;
+    font-size: 1.15rem;
+
+    &::before { content: '—'; margin-right: 0.6rem; }
+  }
+}
+
+.contact {
+  @include container;
+  padding-bottom: 0;
+
+  &__title { text-align: right; font-size: 2rem; font-weight: 400; line-height: 1.3; margin-bottom: 2.5rem; }
+  &__card {
+    background: $cyan;
+    color: $bg;
+    border-radius: 80px 80px 0 0;
+    padding: 4.5rem 4rem 3rem;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4rem;
+
+    @media (max-width: 600px) { border-radius: 40px 40px 0 0; padding: 3rem 1.5rem 2rem; }
+  }
+  &__mail {
+    color: $bg;
+    font-size: clamp(1.75rem, 4.5vw, 3.25rem);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    align-self: flex-start;
+    word-break: break-all;
+  }
+  &__arrow {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-left: 0.4rem;
+    border: 1px solid $bg;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    text-decoration: none;
+    vertical-align: top;
+  }
+  &__socials { display: flex; flex-wrap: wrap; gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
+  &__social { color: $bg; text-decoration: none; font-size: 1.05rem; &:hover { text-decoration: underline; } }
+}
