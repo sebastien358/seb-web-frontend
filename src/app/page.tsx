@@ -1,6 +1,7 @@
 import Image from "next/image";
 import styles from "./page.module.scss";
 import Link from "next/link";
+import ImgHero from '@/assets/images/img-hero.jpg'
 
 const projects = [
   { slug: "electricien", title: "Site Électricien", text: "Site vitrine + gestion clients. En ligne et à vendre en freelance.", link: "https://electricity.sebastien-petit.fr" },
@@ -16,32 +17,32 @@ export default function Home() {
         <header className={styles["header"]}>
           <Link href="/" className={styles["header__logo"]}>seb.</Link>
           <nav className={styles["header__nav"]}>
-            <a href="#about" className={styles["header__link"]}>About</a>
-            <a href="#projects" className={styles["header__link"]}>Projects</a>
-            <a href="#contact" className={styles["header__cta"]}>Contact</a>
+            <Link href="#about" className={styles["header__link"]}>Accueil</Link>
+            <Link href="#projects" className={styles["header__link"]}>Projets</Link>
+            <Link href="#contact" className={styles["header__cta"]}>Contact</Link>
           </nav>
         </header>
 
         <section className={styles["hero"]}>
           <div className={styles["hero__content"]}>
-            <h1 className={styles["hero__title"]}>
-              Designing
+            <h1 className={styles["hero__title"]}>Design
               <span className={styles["hero__line"]}>
-              <span className={styles["hero__amp"]}>&amp;</span> Deploying
+              <span className={styles["hero__amp"]}>&amp; </span>
+                Déployer
             </span>
-              Things
+              Livrer
             </h1>
             <div className={styles["hero__actions"]}>
-              <a href="#contact" className={styles["hero__btn"]}>Get in Touch</a>
+              <a href="#contact" className={styles["hero__btn"]}>Déployer </a>
               <span className={styles["hero__status"]}>
               <span className={styles["hero__dot"]} />
-              Available for Hire
+              Livrer
             </span>
             </div>
           </div>
           <div className={styles["hero__media"]}>
             <Image
-                src="/images/hero.jpg"
+                src={ImgHero}
                 alt="Sébastien Petit"
                 width={1120}
                 height={894}
@@ -55,12 +56,12 @@ export default function Home() {
           <div className={styles["intro__content"]}>
             <p className={styles["intro__label"]}>Introduction</p>
             <h2 className={styles["intro__title"]}>
-              Hello!, I&apos;m <strong>Sébastien Petit</strong>
+              Bonjour, je suis <strong>Sébastien Petit</strong>
               <span className={styles["intro__role"]}>Développeur Web</span>
               basé en Normandie
             </h2>
             <p className={styles["intro__text"]}>
-              Développeur web en France. Je crée des sites vitrines et des apps de gestion clients, propres et rapides. Disponible de suite. RQTH définitive.
+              Développeur web en Normandie, je crée des sites clairs, rapides et faciles à utiliser pour les artisans et les petites entreprises.
             </p>
           </div>
           <div className={styles["intro__visual"]}>
@@ -85,9 +86,9 @@ export default function Home() {
 
         <section id="projects" className={styles["portfolio"]}>
           <h2 className={styles["portfolio__title"]}>
-            <span className={styles["portfolio__select"]}>P</span>ortfolio &amp; Project
+            <span className={styles["portfolio__select"]}>P</span>ortfolio &amp; Projets
           </h2>
-          <a href="#projects" className={styles["portfolio__all"]}>See all my portfolio →</a>
+          <Link href="#projects" className={styles["portfolio__all"]}>Voir tous mes projets →</Link>
           <div className={styles["portfolio__grid"]}>
             {projects.map((p) => (
                 <article key={p.slug} className={`${styles["card"]} ${styles[`card--${p.slug}`]}`}>
@@ -102,34 +103,34 @@ export default function Home() {
         </section>
 
         <section className={styles["clients"]}>
-          <h2 className={styles["clients__title"]}>Clients &amp; Companies i&apos;ve work with</h2>
+          <h2 className={styles["clients__title"]}>Clients &amp; Entreprises avec qui j&apos;ai travaillé</h2>
           <p className={styles["clients__text"]}>Artisans, PME, indépendants. Sites vitrines et outils de gestion simples et efficaces.</p>
           <ul className={styles["clients__list"]}>
             <li className={styles["logo"]}>Artisans</li>
             <li className={styles["logo"]}>PME</li>
             <li className={styles["logo"]}>Électricien</li>
             <li className={styles["logo"]}>Indépendants</li>
-            <li className={styles["logo"]}>You&apos;re next? →</li>
+            <li className={styles["logo"]}>À vous de jouer ? →</li>
           </ul>
         </section>
 
         <blockquote className={styles["quote"]}>
           <span className={styles["quote__mark"]} aria-hidden="true">“</span>
-          <p className={styles["quote__text"]}>Good design is a language, not a style</p>
+          <p className={styles["quote__text"]}>Le bon design est un langage, pas un style</p>
           <cite className={styles["quote__author"]}>Massimo Vignelli</cite>
         </blockquote>
 
         <section id="contact" className={styles["contact"]}>
           <h2 className={styles["contact__title"]}>
-            Have a Project?
+            Vous avez un projet ?
             <br />
-            Let&apos;s Work Together
+            Travaillons ensemble
           </h2>
           <div className={styles["contact__card"]}>
-            <a href="mailto:contact@sebastien-petit.fr" className={styles["contact__mail"]}>
-              contact@sebastien-petit.fr
+            <Link href="mailto:contact@sebastien-petit.fr" className={styles["contact__mail"]}>
+              seb-web.sebastien-petit.fr/contact
               <span className={styles["contact__arrow"]} aria-hidden="true">↗</span>
-            </a>
+            </Link>
             <ul className={styles["contact__socials"]}>
               {socials.map((s) => (
                   <li key={s}><a href="#" className={styles["contact__social"]}>{s}</a></li>

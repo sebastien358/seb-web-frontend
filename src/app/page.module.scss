@@ -378,8 +378,9 @@ $max: 1100px;
 
 .quote {
   position: relative;
-  margin: 0 0 6rem;
   padding: 3.5rem 0;
+  margin: 4rem auto 10rem auto;
+  max-width: $max;
 
   &::before, &::after {
     content: '';
