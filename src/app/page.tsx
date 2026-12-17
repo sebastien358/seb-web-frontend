@@ -2,6 +2,7 @@ import Image from "next/image";
 import styles from "./page.module.scss";
 import Link from "next/link";
 import ImgHero from '@/assets/images/img-hero.jpg'
+import Footer from "@/components/footer/Footer";
 
 const projects = [
   { slug: "electricien", title: "Site Électricien", text: "Site vitrine + gestion clients. En ligne et à vendre en freelance.", link: "https://electricity.sebastien-petit.fr" },
@@ -9,19 +10,9 @@ const projects = [
   { slug: "gestion", title: "App de Gestion", text: "Gestion clients, devis, suivi. Next.js + SCSS + Zustand.", link: "#" },
 ];
 
-const socials = ["LinkedIn", "【entity-GitHub¦canonical_name=GitHub】", "【entity-Instagram¦canonical_name=Instagram】"];
-
 export default function Home() {
   return (
       <main className={styles["home"]}>
-        <header className={styles["header"]}>
-          <Link href="/" className={styles["header__logo"]}>seb.</Link>
-          <nav className={styles["header__nav"]}>
-            <Link href="#about" className={styles["header__link"]}>Accueil</Link>
-            <Link href="#projects" className={styles["header__link"]}>Projets</Link>
-            <Link href="#contact" className={styles["header__cta"]}>Contact</Link>
-          </nav>
-        </header>
 
         <section className={styles["hero"]}>
           <div className={styles["hero__content"]}>
@@ -126,17 +117,6 @@ export default function Home() {
             <br />
             Travaillons ensemble
           </h2>
-          <div className={styles["contact__card"]}>
-            <Link href="mailto:contact@sebastien-petit.fr" className={styles["contact__mail"]}>
-              seb-web.sebastien-petit.fr/contact
-              <span className={styles["contact__arrow"]} aria-hidden="true">↗</span>
-            </Link>
-            <ul className={styles["contact__socials"]}>
-              {socials.map((s) => (
-                  <li key={s}><a href="#" className={styles["contact__social"]}>{s}</a></li>
-              ))}
-            </ul>
-          </div>
         </section>
       </main>
   );

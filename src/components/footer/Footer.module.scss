@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap');
+
+$bg: #0d0f1f;
+$surface: #12162b;
+$cyan: #00d1ff;
+$blue: #2b59ff;
+$white: #fff;
+$muted: #8b90a8;
+$font: 'Space Grotesk', system-ui, sans-serif;
+$max: 1100px;
+
+@mixin container {
+  max-width: $max;
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.footer {
+  background: $bg;
+
+  &__card {
+    background: $cyan;
+    color: $bg;
+    border-radius: 80px 80px 0 0;
+    padding: 4.5rem 4rem 3rem;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4rem;
+    @include container;
+    @media (max-width: 600px) { border-radius: 40px 40px 0 0; padding: 3rem 1.5rem 2rem; }
+  }
+  &__mail {
+    color: $bg;
+    font-size: clamp(1.75rem, 4.5vw, 3.25rem);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    align-self: flex-start;
+    word-break: break-all;
+  }
+  &__arrow {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-left: 0.4rem;
+    border: 1px solid $bg;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    text-decoration: none;
+    vertical-align: top;
+  }
+  &__socials { display: flex; flex-wrap: wrap; gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
+  &__social { color: $bg; text-decoration: none; font-size: 1.05rem; &:hover { text-decoration: underline; } }
+}
