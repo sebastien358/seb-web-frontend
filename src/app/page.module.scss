@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap');
-
 $bg: #0d0f1f;
 $surface: #12162b;
 $cyan: #00d1ff;
@@ -7,13 +5,30 @@ $blue: #2b59ff;
 $white: #fff;
 $muted: #8b90a8;
 $font: 'Space Grotesk', system-ui, sans-serif;
+
 $max: 1100px;
+
+$breakpoint-macbook: 1600px;
+$breakpoint-lg: 1200px;
+$breakpoint-md: 900px;
+$breakpoint-sm: 600px;
+$breakpoint-xs: 400px;
+
+@keyframes defilement {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
 
 @mixin container {
   max-width: $max;
   margin: 0 auto;
   padding-left: 1.5rem;
   padding-right: 1.5rem;
+
+  @include respond(sm) {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
 }
 
 @mixin glow($color, $size, $opacity) {
@@ -27,6 +42,24 @@ $max: 1100px;
   z-index: 0;
 }
 
+@mixin respond($bp) {
+  @if $bp == macbook {
+    @media (max-width: $breakpoint-macbook) { @content; }
+  }
+  @if $bp == lg {
+    @media (max-width: $breakpoint-lg) { @content; }
+  }
+  @if $bp == md {
+    @media (max-width: $breakpoint-md) { @content; }
+  }
+  @if $bp == sm {
+    @media (max-width: $breakpoint-sm) { @content; }
+  }
+  @if $bp == xs {
+    @media (max-width: $breakpoint-xs) { @content; }
+  }
+}
+
 .home {
   font-family: $font;
   background: $bg;
@@ -37,21 +70,20 @@ $max: 1100px;
 
 .hero {
   @include container;
+  // padding section
+  padding-top: 3rem;
+  padding-bottom: 6rem;
+
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 2rem;
-  padding-top: 3rem;
-  padding-bottom: 6rem;
-
   &::before {
     @include glow($blue, 700px, 0.35);
     left: -250px;
     top: -150px;
   }
-
-  @media (max-width: 900px) { grid-template-columns: 1fr; }
 
   &__content, &__media { position: relative; z-index: 1; }
 
@@ -89,14 +121,15 @@ $max: 1100px;
 
 .intro {
   @include container;
+  // padding section
+  padding-top: 5rem;
+  padding-bottom: 6rem;
+
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 3rem;
   align-items: center;
-  padding-top: 5rem;
-  padding-bottom: 6rem;
-
   &::before {
     @include glow($blue, 600px, 0.22);
     right: -150px;
@@ -107,7 +140,7 @@ $max: 1100px;
 
   &__content { position: relative; z-index: 1; }
   &__label { font-size: 0.75rem; color: $muted; margin-bottom: 0.5rem; }
-  &__title { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.3; font-weight: 400; strong { font-weight: 700; } }
+  &__title { font-size: 2rem; line-height: 1.3; font-weight: 400; strong { font-weight: 700; } }
   &__role { display: block; text-decoration: underline; text-underline-offset: 5px; }
   &__text { color: $muted; font-size: 1.15rem; line-height: 1.45; margin-top: 1.5rem; max-width: 30em; }
 
@@ -125,8 +158,8 @@ $max: 1100px;
   border-radius: 12px 0 0 12px;
   padding: 0.8rem 1rem;
 
-  &__path { font-size: 0.75rem; color: #6d8dff; }
-  &__sub { font-size: 0.6rem; color: $muted; margin-top: 0.2rem; }
+  &__path { font-size: 0.80rem; color: #6d8dff; }
+  &__sub { font-size: 0.69rem; color: $muted; margin-top: 0.2rem; }
   &__bars {
     position: absolute;
     right: 0;
@@ -143,18 +176,20 @@ $max: 1100px;
 
 .stack {
   position: absolute;
-  left: 2rem;
-  top: 60px;
+  left: 4.5rem;
+  top: 65px;
   z-index: 2;
   background: #0f1630;
   border: 1px solid rgba($blue, 0.45);
   border-radius: 18px;
-  padding: 1.25rem 1.5rem;
+  padding: 1.25rem 1.25rem;
   box-shadow: 0 0 40px rgba($blue, 0.2);
+  width: 320px;
 
   &__title { color: $muted; font-size: 1.15rem; margin-bottom: 1rem; }
-  &__list { display: flex; gap: 1rem; list-style: none; padding: 0; margin: 0; }
+  &__list { display: flex; align-items: center; justify-content: center; gap: 1rem; list-style: none; padding: 0; margin: 0; width: 320px; }
   &__item { display: grid; place-items: center; }
+  &__item:last-child { position: relative; right: 26px }
 }
 
 .connector {
@@ -191,9 +226,11 @@ $max: 1100px;
 
 .portfolio {
   @include container;
-  position: relative;
-  padding-bottom: 6rem;
 
+  // padding section
+  padding-bottom: 8rem;
+
+  position: relative;
   &::before {
     @include glow($blue, 600px, 0.28);
     left: -300px;
@@ -289,6 +326,7 @@ $max: 1100px;
     color: $white;
     text-decoration: none;
     transition: background 0.2s, color 0.2s;
+    font-size: 1rem;
 
     &:hover, &:focus-visible { background: $cyan; border-color: $cyan; color: $bg; }
   }
@@ -296,25 +334,22 @@ $max: 1100px;
 
 .clients {
   @include container;
-  display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  gap: 1.5rem 3rem;
-  padding-bottom: 6rem;
-
+  overflow: hidden;
   @media (max-width: 900px) { grid-template-columns: 1fr; }
 
+  &__description { display: flex; align-items: flex-start; justify-content: space-between; }
   &__title { font-size: 2.25rem; line-height: 1.05; font-weight: 500; max-width: 7em; }
-  &__text { color: $muted; font-size: 1.15rem; line-height: 1.45; }
+  &__text { color: $muted; font-size: 1.15rem; line-height: 1.45; max-width: 430px;  }
   &__list {
-    grid-column: 1 / -1;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
+    gap: 4rem;
     list-style: none;
-    padding: 0;
-    margin-top: 1.5rem;
+    margin: 4rem 1.5rem 0 1.5rem;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    width: max-content;
+    animation: defilement 20s linear infinite;
   }
 }
 
@@ -322,9 +357,12 @@ $max: 1100px;
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   font-weight: 500;
-  color: $muted;
+  color: $cyan;
+  text-shadow: 0 0 24px rgba(8, 210, 255, 0.85), 0 0 8px rgba(8, 210, 255, 0.9);
+  flex-shrink: 0;
+  white-space: nowrap;
 
   &--toko { color: #3bb54a; text-transform: lowercase; }
   &--ms { color: $muted; }
@@ -346,11 +384,16 @@ $max: 1100px;
 }
 
 .quote {
-  position: relative;
-  padding: 3.5rem 0;
-  margin: 4rem auto 10rem auto;
-  max-width: $max;
+  @include container;
 
+  // Margin section
+  margin-top: 10rem;
+  margin-bottom: 10rem;
+
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
   &::before, &::after {
     content: '';
     position: absolute;
@@ -360,6 +403,7 @@ $max: 1100px;
     background: linear-gradient(90deg, $cyan, transparent);
     box-shadow: 0 0 24px rgba($cyan, 0.6);
     opacity: 0.8;
+    margin: 0 1.5rem;
   }
   &::before { top: 0; }
   &::after { bottom: 0; }
@@ -367,12 +411,18 @@ $max: 1100px;
   &__mark, &__text, &__author { @include container; display: block; }
   &__mark { font-size: 2rem; font-style: italic; color: $muted; line-height: 1; }
   &__text {
-    font-size: clamp(1.75rem, 4.5vw, 3rem);
+    font-size: 2.5rem;
     font-style: italic;
     font-weight: 300;
     color: #b5b9cc;
     margin: 0;
   }
+
+  &__content {
+    padding: 3.5rem 0;
+
+  }
+
   &__author {
     margin-top: 1rem;
     font-style: normal;
@@ -386,5 +436,64 @@ $max: 1100px;
 .contact {
   @include container;
   padding-bottom: 0;
-  &__title { text-align: right; font-size: 2rem; font-weight: 400; line-height: 1.3; margin-bottom: 2.5rem; }
+  &__title { text-align: right; font-size: 1.5rem; font-weight: 400; line-height: 1.3; margin-bottom: 1.5rem; }
+}
+
+@include respond(md) {
+  .hero { grid-template-columns: 1fr; padding-top: 3rem; padding-bottom: 0; }
+  .hero__actions { display: flex; align-items: center; justify-content: center; gap: 2rem; margin-top: 2rem; }
+  .hero__btn { padding: 0.8rem 1.2rem; font-size: 0.9rem; }
+  .hero__status { display: flex; align-items: center; gap: 0.7rem; font-size: 1rem; }
+
+  .intro { padding-top: 5rem; padding-bottom: 0;  grid-template-columns: 1fr; }
+  .intro__title { font-size: 1.6rem; line-height: 1.3; }
+  .intro__text { font-size: 1.1rem; line-height: 1.38; margin-top: 1.3rem; max-width: 38em; }
+
+  .screen { right: 0; }
+  .stack { left: 170px; width: 380px; padding: 1.7rem 1.25rem; }
+  .stack__list { width: 400px; }
+
+  .portfolio__title { font-size: 1.9rem; }
+
+  .card__title { font-size: 1.1rem; margin-bottom: 0.4rem; }
+  .card__text { font-size: 0.9rem; line-height: 1.35; }
+  .card__arrow { width: 39px; height: 39px; font-size: 0.75rem; }
+
+  .clients__title { font-size: 1.85rem; }
+  .clients__text { font-size: 1.1rem; line-height: 1.35; max-width: 430px;  }
+  .clients__list { gap: 3rem; }
+
+  .logo { font-size: 1.2rem; }
+
+  .quote { margin-top: 8rem; margin-bottom: 8rem; }
+  .quote__text { font-size: 1.6rem }
+
+  .contact__title { font-size: 1.25rem; line-height: 1.3; margin-bottom: 1.5rem;  }
+}
+
+@include respond(sm) {
+  .hero { padding-top: 2rem; }
+  .hero__actions { gap: 2rem; margin-top: 2rem; }
+  .hero__btn { padding: 0.8rem 1.2rem; font-size: 0.9rem; }
+  .hero__status { display: flex; align-items: center; gap: 0.7rem; font-size: 1rem; }
+
+  .intro { padding-top: 3rem; padding-bottom: 0; }
+  .intro__title { font-size: 1.3rem; line-height: 1.3; }
+  .intro__text { font-size: 0.95rem; line-height: 1.38; margin-top: 1rem; max-width: 25rem; }
+
+  .stack { left: 0; top: 65px; min-width: 100%; padding: 1.25rem; }
+  .stack__title { color: $muted; font-size: 0.9rem; margin-bottom: 1rem; }
+  .stack__list { min-width: 100% }
+
+  .portfolio { margin-top: -2rem; }
+  .portfolio__title { font-size: 1.5rem; }
+  .portfolio__all { font-size: 0.8rem; }
+
+  .card__title { font-size: 1rem; margin-bottom: 0.35rem; }
+  .card__text { font-size: 0.8rem; line-height: 1.30; }
+  .card__arrow { width: 36px; height: 36px; font-size: 0.70rem; }
+
+  .quote__text { font-size: 1.6rem }
+
+  .contact__title { font-size: 1.1rem; line-height: 1.3; margin-bottom: 1.1rem;  }
 }

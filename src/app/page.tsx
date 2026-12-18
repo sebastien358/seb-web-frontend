@@ -1,13 +1,20 @@
-import Image from "next/image";
+"use client"
+
 import styles from "./page.module.scss";
-import Link from "next/link";
+
 import ImgHero from '@/assets/images/img-hero.jpg'
-import Footer from "@/components/footer/Footer";
+import Image from "next/image";
+import Link from "next/link";
+
+import ImgSymfony from '@/assets/images/symfony.png'
+import ImgReact from '@/assets/images/React-icon.svg.webp'
+import ImgNext from '@/assets/images/nextjs.png'
+import ImgGsap from '@/assets/images/gsap.png'
 
 const projects = [
   { slug: "electricien", title: "Site Électricien", text: "Site vitrine + gestion clients. En ligne et à vendre en freelance.", link: "https://electricity.sebastien-petit.fr" },
-  { slug: "portfolio", title: "Portfolio Freelance", text: "Ce site. Dark mode, cyan #08D2FF, pensé pour convertir.", link: "#" },
-  { slug: "gestion", title: "App de Gestion", text: "Gestion clients, devis, suivi. Next.js + SCSS + Zustand.", link: "#" },
+  { slug: "pizzéria", title: "Site pizzéria", text: "Ce site. Dark mode, cyan #08D2FF, pensé pour convertir.", link: "https://pizza-earth.sebastien-petit.fr/" },
+  { slug: "bien etre", title: "App prise de RDV", text: "Gestion clients, devis, suivi. Next.js + SCSS + Zustand.", link: "https://booking.sebastien-petit.fr/" },
 ];
 
 export default function Home() {
@@ -16,19 +23,20 @@ export default function Home() {
 
         <section className={styles["hero"]}>
           <div className={styles["hero__content"]}>
-            <h1 className={styles["hero__title"]}>Design
+            <h1 className={styles["hero__title"]}>
+              Design
               <span className={styles["hero__line"]}>
-              <span className={styles["hero__amp"]}>&amp; </span>
+                <span className={styles["hero__amp"]}>&amp;</span>
                 Déployer
-            </span>
+              </span>
               Livrer
             </h1>
             <div className={styles["hero__actions"]}>
-              <a href="#contact" className={styles["hero__btn"]}>Déployer </a>
+              <a href="#contact" className={styles["hero__btn"]}>Me contacter</a>
               <span className={styles["hero__status"]}>
-              <span className={styles["hero__dot"]} />
-              Livrer
-            </span>
+                <span className={styles["hero__dot"]} />
+                Disponible
+              </span>
             </div>
           </div>
           <div className={styles["hero__media"]}>
@@ -57,8 +65,8 @@ export default function Home() {
           </div>
           <div className={styles["intro__visual"]}>
             <div className={styles["screen"]}>
-              <p className={styles["screen__path"]}>github / sebastien-petit</p>
-              <p className={styles["screen__sub"]}>Next.js - TypeScript - SCSS</p>
+              <p className={styles["screen__path"]}>Github / sebastien358</p>
+              <p className={styles["screen__sub"]}>Symfony - React - Next.js</p>
               <div className={styles["screen__bars"]}>
                 <span /><span /><span className={styles["screen__bar--active"]} />
               </div>
@@ -66,10 +74,10 @@ export default function Home() {
             <div className={styles["stack"]}>
               <p className={styles["stack__title"]}>Tech Stack</p>
               <ul className={styles["stack__list"]}>
-                <li className={styles["stack__item"]}>Next.js</li>
-                <li className={styles["stack__item"]}>TS</li>
-                <li className={styles["stack__item"]}>SCSS</li>
-                <li className={styles["stack__item"]}>Git</li>
+                <li className={styles["stack__item"]}><Image src={ImgSymfony} alt={"Logo"} height={38} width={38} /></li>
+                <li className={styles["stack__item"]}><Image src={ImgReact} alt={"Logo"} height={29} width={29} /></li>
+                <li className={styles["stack__item"]}><Image src={ImgNext} alt={"Logo"} height={38} width={38}  /></li>
+                <li className={styles["stack__item"]}><Image src={ImgGsap} alt={"Logo"} height={20} width={100} /></li>
               </ul>
             </div>
           </div>
@@ -87,28 +95,37 @@ export default function Home() {
                     <h3 className={styles["card__title"]}>{p.title}</h3>
                     <p className={styles["card__text"]}>{p.text}</p>
                   </div>
-                  <a href={p.link} target="_blank" rel="noreferrer" className={styles["card__arrow"]} aria-label={`Voir ${p.title}`}>↗</a>
+                  <Link href={p.link} target="_blank" rel="noreferrer" className={styles["card__arrow"]} aria-label={`Voir ${p.title}`}>↗</Link>
                 </article>
             ))}
           </div>
         </section>
 
         <section className={styles["clients"]}>
-          <h2 className={styles["clients__title"]}>Clients &amp; Entreprises avec qui j&apos;ai travaillé</h2>
-          <p className={styles["clients__text"]}>Artisans, PME, indépendants. Sites vitrines et outils de gestion simples et efficaces.</p>
+          <div className={styles['clients__description']}>
+            <h2 className={styles["clients__title"]}>Clients &amp; Entreprises avec qui j&apos;ai travaillé</h2>
+            <p className={styles["clients__text"]}>Artisans, PME, indépendants. Sites vitrines et outils de gestion simples et efficaces.</p>
+          </div>
           <ul className={styles["clients__list"]}>
             <li className={styles["logo"]}>Artisans</li>
             <li className={styles["logo"]}>PME</li>
             <li className={styles["logo"]}>Électricien</li>
             <li className={styles["logo"]}>Indépendants</li>
             <li className={styles["logo"]}>À vous de jouer ? →</li>
+            <li className={styles["logo"]} aria-hidden="true">Artisans</li>
+            <li className={styles["logo"]} aria-hidden="true">PME</li>
+            <li className={styles["logo"]} aria-hidden="true">Électricien</li>
+            <li className={styles["logo"]} aria-hidden="true">Indépendants</li>
+            <li className={styles["logo"]} aria-hidden="true">À vous de jouer ? →</li>
           </ul>
         </section>
 
         <blockquote className={styles["quote"]}>
-          <span className={styles["quote__mark"]} aria-hidden="true">“</span>
-          <p className={styles["quote__text"]}>Le bon design est un langage, pas un style</p>
-          <cite className={styles["quote__author"]}>Massimo Vignelli</cite>
+          <div className={styles['quote__content']}>
+            <span className={styles["quote__mark"]} aria-hidden="true">“</span>
+            <p className={styles["quote__text"]}>Le bon design est un langage, pas un style</p>
+            <cite className={styles["quote__author"]}>Massimo Vignelli</cite>
+          </div>
         </blockquote>
 
         <section id="contact" className={styles["contact"]}>

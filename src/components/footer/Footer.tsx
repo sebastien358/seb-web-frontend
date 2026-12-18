@@ -2,20 +2,36 @@
 
 import styles from "./Footer.module.scss";
 
+import ImgLinkedin from '@/assets/images/LinkedIn_logo_initials.png'
+import ImgGithub from '@/assets/images/github.png'
+import ImgX from '@/assets/images/Twitter_new_X_logo.png'
+import ImgFacebook from '@/assets/images/Facebook_Logo_2023.png'
+
 import Link from "next/link";
-const socials = ["LinkedIn", "【entity-GitHub¦canonical_name=GitHub】", "【entity-Instagram¦canonical_name=Instagram】"];
+import Image from "next/image";
+
+const socials = [
+    { id: 1, url: 'https://www.linkedin.com/in/sebastien-petit-pro', img: ImgLinkedin, alt: 'logo linkedin' },
+    { id: 2, url: 'https://github.com/sebastien358', img: ImgGithub, alt: 'logo github' },
+    { id: 3, url: 'https://www.facebook.com', img: ImgFacebook, alt: 'logo facebook' },
+    { id: 4, url: 'https://x.com', img: ImgX, alt: 'logo x' }
+];
 
 export default function Footer() {
     return (
         <footer className={styles['footer']}>
             <div className={styles["footer__card"]}>
-                <Link href="mailto:contact@sebastien-petit.fr" className={styles["footer__mail"]}>
-                    seb-web.sebastien-petit.fr/contact
-                    <span className={styles["footer__arrow"]} aria-hidden="true">↗</span>
-                </Link>
+                <div className={styles["footer__email"]}>
+                    <Link href="mailto:contact@sebastien-petit.fr">
+                        www.sebastien-petit.fr/contact
+                        <span className={styles["footer__arrow"]} aria-hidden="true">↗</span>
+                    </Link>
+                </div>
                 <ul className={styles["footer__socials"]}>
                     {socials.map((s) => (
-                        <li key={s}><a href="#" className={styles["footer__social"]}>{s}</a></li>
+                        <Link key={s.id} href={s.url} className={styles["footer__social"]}>
+                            <Image src={s.img} alt={s.alt} height={25} width={25} className={styles['footer__logo']} />
+                        </Link>
                     ))}
                 </ul>
             </div>
