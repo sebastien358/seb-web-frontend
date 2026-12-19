@@ -22,18 +22,22 @@ export default function Footer() {
         <footer className={styles['footer']}>
             <div className={styles["footer__card"]}>
                 <div className={styles["footer__email"]}>
-                    <Link href="mailto:contact@sebastien-petit.fr">
-                        www.sebastien-petit.fr/contact
-                        <span className={styles["footer__arrow"]} aria-hidden="true">↗</span>
-                    </Link>
+                    <span>www.sebastien-petit.fr/contact</span>
+                    <Link href="/contact" className={styles["footer__arrow"]}>↗</Link>
                 </div>
-                <ul className={styles["footer__socials"]}>
-                    {socials.map((s) => (
-                        <Link key={s.id} href={s.url} className={styles["footer__social"]}>
-                            <Image src={s.img} alt={s.alt} height={25} width={25} className={styles['footer__logo']} />
-                        </Link>
-                    ))}
-                </ul>
+                <div className={styles['footer__bottom']}>
+                    <ul className={styles["footer__socials"]}>
+                        {socials.map((s) => (
+                            <Link key={s.id} href={s.url} className={styles["footer__social"]}>
+                                <Image src={s.img} alt={s.alt} height={20} width={20} className={styles['footer__logo']} />
+                            </Link>
+                        ))}
+                    </ul>
+                    <div className={styles['footer__legals']}>
+                        <span>© Sébastien Petit. Tous droits réservés.</span>
+                        <Link href={"#"}> Mentions légales</Link>
+                    </div>
+                </div>
             </div>
         </footer>
     )

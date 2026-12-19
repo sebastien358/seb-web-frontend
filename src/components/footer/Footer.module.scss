@@ -33,6 +33,7 @@ $breakpoint-xs: 400px;
 }
 
 @mixin container {
+  width: 100%;
   max-width: $max;
   margin: 0 auto;
   padding-left: 1.5rem;
@@ -43,10 +44,11 @@ $breakpoint-xs: 400px;
   background: $bg;
 
   &__card {
+    padding: 4.5rem 4rem 1rem 4rem;
+
     background: $cyan;
     color: $bg;
     border-radius: 80px 80px 0 0;
-    padding: 4.5rem 4rem 3rem;
     min-height: 360px;
     display: flex;
     flex-direction: column;
@@ -56,18 +58,16 @@ $breakpoint-xs: 400px;
     @include container;
   }
 
-
   &__email {
     display: flex;
     justify-content: center;
+    align-items: center;
     width: 100%;
+    gap: 16px;
 
-    a {
-      display: flex;
-      align-items: center;
-      gap: 16px;
+    span {
       color: $bg;
-      font-size: 2.2rem;
+      font-size: 2.4rem;
     }
   }
 
@@ -76,27 +76,42 @@ $breakpoint-xs: 400px;
     place-items: center;
     width: 40px;
     height: 40px;
-    flex: 0 0 40px;
     border: 1px solid $bg;
     border-radius: 50%;
     font-size: 1.1rem;
     text-decoration: none;
   }
-  &__socials { display: flex; flex-wrap: wrap; gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
+  &__socials { display: flex; flex-wrap: wrap; justify-content: center; list-style: none; gap: 0.8rem; padding: 0; margin: 0 0 0.5rem 0; }
   &__social { color: $bg; text-decoration: none; font-size: 1.05rem; &:hover { text-decoration: underline; } }
+  &__legals {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    text-align: center;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: #0a0f1e;
+  }
+  &__legals a { color: inherit; text-decoration: none; }
+  &__legals a:hover { text-decoration: underline; }
 }
 
 @include respond(md) {
-  .footer__logo { width: 22px; height: 22px; }
-  .footer__email {
-    a { gap: 16px; font-size: 2rem; }
+  .footer__card { padding: 4rem 4rem 1rem 4rem; }
+  .footer__logo { width: 19px; height: 19px; }
+  .footer__email { gap: 16px;
+    span { font-size: 2rem; }
   }
+  .footer__arrow { font-size: 0.8rem; width: 28px; height: 28px; }
 }
 
 @include respond(sm) {
-  .footer__card { border-radius: 40px 40px 0 0; padding: 3rem 1.5rem 2rem; }
-  .footer__logo { width: 20px; height: 20px; }
-  .footer__email {
-    a { gap: 16px; font-size: 1.6rem; }
+  .footer__card { border-radius: 40px 40px 0 0; padding: 3rem 1.5rem 1.5rem 1.5rem; }
+  .footer__logo { width: 17px; height: 17px; }
+  .footer__email { gap: 11px;
+    span { font-size: 1.6rem; }
   }
+  .footer__arrow { font-size: 0.7rem; width: 27px; height: 27px; }
 }

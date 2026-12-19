@@ -12,9 +12,9 @@ import ImgNext from '@/assets/images/nextjs.png'
 import ImgGsap from '@/assets/images/gsap.png'
 
 const projects = [
-  { slug: "electricien", title: "Site Électricien", text: "Site vitrine + gestion clients. En ligne et à vendre en freelance.", link: "https://electricity.sebastien-petit.fr" },
-  { slug: "pizzéria", title: "Site pizzéria", text: "Ce site. Dark mode, cyan #08D2FF, pensé pour convertir.", link: "https://pizza-earth.sebastien-petit.fr/" },
-  { slug: "bien etre", title: "App prise de RDV", text: "Gestion clients, devis, suivi. Next.js + SCSS + Zustand.", link: "https://booking.sebastien-petit.fr/" },
+  { slug: "electricien", title: "Site Électricien", text: "Site vitrine sur mesure, demande de devis et gestion autonome des avis.", link: "https://electricity.sebastien-petit.fr" },
+  { slug: "pizzéria", title: "Site pizzéria", text: "Commande en ligne, paiement sécurisé Stripe et gestion du catalogue.", link: "https://pizza-earth.sebastien-petit.fr/" },
+  { slug: "bien etre", title: "App prise de RDV", text: "Réservation en ligne, gestion des créneaux et suivi des clients.", link: "https://booking.sebastien-petit.fr/" },
 ];
 
 export default function Home() {
@@ -24,12 +24,12 @@ export default function Home() {
         <section className={styles["hero"]}>
           <div className={styles["hero__content"]}>
             <h1 className={styles["hero__title"]}>
-              Design
+              Penser
               <span className={styles["hero__line"]}>
                 <span className={styles["hero__amp"]}>&amp;</span>
-                Déployer
+                 Développer
               </span>
-              Livrer
+              Déployer
             </h1>
             <div className={styles["hero__actions"]}>
               <a href="#contact" className={styles["hero__btn"]}>Me contacter</a>
@@ -60,7 +60,7 @@ export default function Home() {
               basé en Normandie
             </h2>
             <p className={styles["intro__text"]}>
-              Développeur web en Normandie, je crée des sites clairs, rapides et faciles à utiliser pour les artisans et les petites entreprises.
+              Développeur Fullstack Symfony & React, je conçois et déploie des applications web complètes, de l'API à l'interface utilisateur.
             </p>
           </div>
           <div className={styles["intro__visual"]}>
@@ -106,18 +106,21 @@ export default function Home() {
             <h2 className={styles["clients__title"]}>Clients &amp; Entreprises avec qui j&apos;ai travaillé</h2>
             <p className={styles["clients__text"]}>Artisans, PME, indépendants. Sites vitrines et outils de gestion simples et efficaces.</p>
           </div>
-          <ul className={styles["clients__list"]}>
-            <li className={styles["logo"]}>Artisans</li>
-            <li className={styles["logo"]}>PME</li>
-            <li className={styles["logo"]}>Électricien</li>
-            <li className={styles["logo"]}>Indépendants</li>
-            <li className={styles["logo"]}>À vous de jouer ? →</li>
-            <li className={styles["logo"]} aria-hidden="true">Artisans</li>
-            <li className={styles["logo"]} aria-hidden="true">PME</li>
-            <li className={styles["logo"]} aria-hidden="true">Électricien</li>
-            <li className={styles["logo"]} aria-hidden="true">Indépendants</li>
-            <li className={styles["logo"]} aria-hidden="true">À vous de jouer ? →</li>
-          </ul>
+          <div className={styles['clients__marquee']}>
+            <ul className={styles["clients__list"]}>
+              <li className={styles["logo"]}>Artisans</li>
+              <li className={styles["logo"]}>PME</li>
+              <li className={styles["logo"]}>Électricien</li>
+              <li className={styles["logo"]}>Indépendants</li>
+              <li className={styles["logo"]}>À vous de jouer ? →</li>
+              <li className={styles["logo"]} aria-hidden="true">Artisans</li>
+              <li className={styles["logo"]} aria-hidden="true">PME</li>
+              <li className={styles["logo"]} aria-hidden="true">Électricien</li>
+              <li className={styles["logo"]} aria-hidden="true">Indépendants</li>
+              <li className={styles["logo"]} aria-hidden="true">À vous de jouer ? →</li>
+            </ul>
+          </div>
+
         </section>
 
         <blockquote className={styles["quote"]}>
